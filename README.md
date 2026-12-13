@@ -1,5 +1,6 @@
 # 刹那、夏が終わっていく　｜　こはならむ
 
+[在线播放](https://vocaloid01.vercel.app/)
 [高清 MP4](https://raw.githubusercontent.com/reikaa0721/Vocaloid01/main/web/summer.mp4) · 03:32 · 1280 × 720 · 24 fps · 日中双语
 
 ![海边的夏末](web/poster.jpg)

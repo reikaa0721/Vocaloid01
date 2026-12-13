@@ -1,0 +1,6 @@
+{
+  "framework": null,
+  "outputDirectory": "web",
+  "installCommand": "",
+  "buildCommand": "for f in poster.jpg summer.mp4; do test -s web/$f || curl -fsSL --retry 3 https://raw.githubusercontent.com/reikaa0721/Vocaloid01/1bb708d13564d7e15e084e3cf8f99479e16f8ce8/web/$f -o web/$f || exit 1; done"
+}
