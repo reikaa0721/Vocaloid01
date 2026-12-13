@@ -1,0 +1,9 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>刹那、夏が終わっていく — こはならむ</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c1427;color:#f8f2eb;font-family:Georgia,"Yu Mincho",serif;min-height:100svh;display:grid;place-items:center}main{width:min(1120px,93vw,136vh);padding:3vh 0}header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}small,a,button{font:11px system-ui;letter-spacing:.15em;color:#ccdaec;text-decoration:none}small:before{content:"";display:inline-block;background:#ef3c50;width:35px;height:3px;vertical-align:middle;margin-right:12px}h1{font-size:clamp(21px,3vw,39px);font-weight:400;letter-spacing:.09em;margin:16px 0}video{width:100%;display:block;aspect-ratio:16/9;background:#111e35;box-shadow:0 18px 60px #01041199}footer{padding:22px 0}button{background:none;padding:6px 0;border:0;cursor:pointer}button:hover,a:hover{color:#ff7280}nav{gap:22px}a{border-bottom:1px solid #e94a63;padding:5px 0}
+</style>
+<main><small>MUSIC VIDEO　 /　 03:32</small><header><h1>刹那、夏が終わっていく</h1><p>こはならむ</p></header>
+<video controls playsinline preload="metadata" poster="poster.jpg" src="summer.mp4"></video>
+<footer><nav><button data-t="0">00:00　花びら</button><button data-t="37">00:37　陽炎</button><button data-t="106">01:46　水底</button><button data-t="150">02:30　会いたい</button></nav>
+<nav><a href="summer.mp4" download>MP4 ↓</a><a href="https://github.com/reikaa0721/Vocaloid01">GITHUB ↗</a></nav></footer></main>
+<script>const v=document.querySelector('video');document.querySelectorAll('button').forEach(b=>b.onclick=()=>{v.currentTime=+b.dataset.t;v.play()})</script></html>
