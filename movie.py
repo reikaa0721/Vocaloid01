@@ -102,7 +102,7 @@ cuts = [
     (206, 9),
     (212, 9),
 ]
-times = [0] + [snap(i) for i, j in cuts[1:]]
+times = [0] + [snap(i) for i, j in cuts[1:-1]] + [212.0]
 hits, amp = np.loadtxt("hits.txt").T
 white = (244, 251, 255)
 ink = (56, 29, 18)
@@ -125,7 +125,7 @@ def glyph(s, n, color, cn):
         font=f,
         anchor="mm",
         fill=color,
-        stroke_width=0 if color == ink else max(1, n // 32),
+        stroke_width=0 if color == ink else max(1, n // 25),
         stroke_fill=ink,
     )
     b = a.getbbox()
@@ -204,13 +204,18 @@ def frame(t):
     scale = (
         1.04
         + (0.23 if loud else 0.13) * (u if k % 2 else 1 - u)
-        + 0.026 * pulse
+        + (0.017 if loud else 0.005) * pulse
         + (0.34 if k in (3, 7, 24, 35, 49, 60, 72) else 0)
     )
-    dw, dh = int(w / scale), int(h / scale)
-    x = int((w - dw) * (0.15 + 0.7 * (u if k % 3 else 1 - u)))
-    y = int((h - dh) * (0.43 + 0.19 * sin(t * 0.8)))
-    im = c.resize(a[y : y + dh, x : x + dw], (W, H))
+    dw, dh = w / scale, h / scale
+    x = (w - dw) * (0.15 + 0.7 * (u if k % 3 else 1 - u))
+    y = (h - dh) * (0.43 + 0.19 * sin(t * 0.8))
+    im = c.warpAffine(
+        a,
+        np.float32([[dw / W, 0, x], [0, dh / H, y]]),
+        (W, H),
+        flags=c.INTER_LINEAR | c.WARP_INVERSE_MAP,
+    )
     card = j in [6, 26, 36, 44]
     if card:
         im[:] = red if j in [36, 44] else ink
@@ -293,7 +298,7 @@ def frame(t):
             Y += 36 * (1 - min(phase, 1)) ** 3 + sin(t * 4 + m * 0.62) * (
                 9 if "ゆら" in jp or "ふら" in jp else 2
             )
-            if ch in "愛夏涙心刹那" and not card:
+            if ch in "愛夏涙心刹那" and not card and f > 0.5:
                 (
                     c.rectangle(
                         im,
@@ -302,8 +307,6 @@ def frame(t):
                         red,
                         -1,
                     )
-                    if f > 0.5
-                    else None
                 )
             put(ch, X, Y, n, opacity=f)
         width = 14 * len(zh) + 24
@@ -366,7 +369,7 @@ if __name__ == "__main__":
         )
     else:
         proc = subprocess.Popen(
-            f"ffmpeg -loglevel error -y -f rawvideo -pix_fmt bgr24 -s 1280x720 -r {F} -i - -i song.mp3 -c:v libx264 -threads 3 -preset veryfast -crf 18 -pix_fmt yuv420p -c:a aac -b:a 256k -movflags +faststart summer.mp4".split(),
+            f"ffmpeg -loglevel error -y -f rawvideo -pix_fmt bgr24 -s 1280x720 -r {F} -i - -i song.mp3 -c:v libx264 -threads 3 -preset veryfast -crf 18 -maxrate 3300k -bufsize 4500k -pix_fmt yuv420p -c:a aac -b:a 256k -movflags +faststart web/summer.mp4".split(),
             stdin=subprocess.PIPE,
         )
         for i in range(212 * F):
