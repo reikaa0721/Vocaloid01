@@ -40,7 +40,11 @@ nums = sorted(set(round(tt * fps) for tt in times))
 w, h = (384, 216) if vw >= vh else (216, 384)
 tmp = tempfile.mkdtemp(prefix='review_')
 try:
-    sel = '+'.join(f'lt(abs(t-{n / fps:.6f}),{0.5 / fps:.6f})' for n in nums)   # inside select='...' commas need no escaping
+    # Balance the expression to avoid FFmpeg parser depth limits.
+    terms = [f'lt(abs(t-{n / fps:.6f}),{0.5 / fps:.6f})' for n in nums]
+    while len(terms)>1:
+        terms = ['(' + '+'.join(terms[i:i+2]) + ')' for i in range(0,len(terms),2)]
+    sel = terms[0]
     seek = max(0.0, a.start - 1.0)
     base = [kit_env.FFMPEG, '-v', 'error', '-ss', f'{seek:.6f}', '-t', f'{end - seek + 0.5:.6f}', '-copyts', '-i', video,
             '-vf', f"select='{sel}',scale={w}:{h}"]
