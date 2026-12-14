@@ -20,6 +20,7 @@ python -m pip install -r requirements.txt
 python analyze.py
 python august.py proof
 python august.py
+python tools/check_film.py
 python tools/review_sheets.py web/august.mp4 --step 1.8 --out /tmp/review
 python -m http.server 8080 --directory web
 ```
